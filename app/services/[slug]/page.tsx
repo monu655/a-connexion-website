@@ -1,0 +1,39 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { services } from "../../data";
+import { content } from "../../content";
+import { site } from "../../site";
+import { card } from "../../ui";
+import Icon from "../../svg-icon";
+import Enquiry from "../../enquiry";
+import Offshore from "../../offshore";
+const icons = { recruitment: "people", "offshore-staffing": "people", bpo: "head", "it-outsourcing": "code" } as const;
+const H = ({ children }: { children: React.ReactNode }) => <h2 className="mb-4 mt-10 text-2xl">{children}<span className="mt-2 block h-1 w-16 bg-brand" /></h2>;
+export default async function Service({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ type?: string }> }) {
+  const { slug } = await params;
+  const { type } = await searchParams;
+  const s = services.find(x => x.slug === slug), c = content[slug];
+  if (!s || !c) notFound();
+  const t = type === "Callback request" ? type : type === "Team contact" ? type : "Requirement";
+  const buttons = (<div className="mt-5 flex flex-wrap gap-3">{[["Discuss Your Requirements","Requirement","bg-brand text-white"],["Request a Callback","Callback request","bg-blue text-white"],["Contact Our Team","Team contact","border border-navy bg-white text-navy"]].map(([l,v,k]) =>
+    <Link key={v} href={`?type=${encodeURIComponent(v)}#enquiry`} className={`btn ${k}`}>{l}</Link>)}</div>);
+  const list = (items: string[]) => <ul className="grid gap-3 sm:grid-cols-3">{items.map(x => <li key={x} className={`${card} font-semibold`}>✔ {x}</li>)}</ul>;
+  return (<main>
+    <section className="bg-pale"><div className="wrap grid items-center gap-6 py-10 lg:grid-cols-2">
+      <div><span className="text-blue"><Icon n={icons[slug as keyof typeof icons]} className="h-12 w-12" /></span><h1 className="my-3 text-4xl">{s.title}</h1><p className="text-lg">{c.intro}</p>{buttons}</div>
+      <img src={`/img/${slug}.svg`} alt="" className="w-full max-w-lg justify-self-center rounded-2xl shadow-lg" /></div></section>
+    <div className="wrap pb-10">
+      {slug === "offshore-staffing" && <Offshore />}
+      <H>What We Offer</H><p>Choose <b>one service</b> or combine several. The final <b>scope</b> is confirmed with you before work starts.</p>
+      <ul className="mt-4 grid list-disc gap-2 pl-5 sm:grid-cols-2">{s.items.map(x => <li key={x}><b>{x}</b></li>)}</ul>
+      {c.note && <><H>Understand the Models</H><dl className="grid gap-3 md:grid-cols-2">{c.note.map(([a,b]) => <div key={a} className={card}><dt className="font-bold text-navy">{a}</dt><dd>{b}</dd></div>)}</dl>
+        <p className="mt-3 text-sm">Employment, payroll, tax and benefit responsibilities depend on the contract and the law of the country concerned.</p></>}
+      <H>How Our Service Works</H><ol className="grid gap-3 md:grid-cols-5">{c.steps.map((x,n) => <li key={x} className={card}><b className="text-2xl text-brand">{n+1}</b><p className="font-semibold">{x}</p></li>)}</ol>
+      {slug !== "offshore-staffing" && <><H>Business Benefits</H>{list(c.benefits)}</>}
+      <H>Who Can Benefit?</H>{list(c.who)}
+      <H>Frequently Asked Questions</H>{c.faq.map(([q,a]) => <details key={q} className={`${card} mb-2`}><summary className="cursor-pointer font-bold">{q}</summary><p className="mt-2">{a}</p></details>)}
+      <section id="enquiry" className="scroll-mt-32"><H>Contact and Enquiry</H>
+        <p className="mb-4">Email <a className="font-semibold text-blue underline" href={`mailto:${site.email}`}>{site.email}</a>{site.phone && <> or call <a className="text-blue underline" href={`tel:${site.phone}`}>{site.phone}</a></>}</p>
+        <Enquiry key={t+slug} type={t} service={s.title} /></section>
+    </div></main>);
+}

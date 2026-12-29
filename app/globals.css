@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@theme { --color-blue:#245B91; --color-sky:#397CB5; --color-deep:#142D4E; --color-navy:#142D4E; --color-brand:#D71920; --color-ivory:#F5F8FC; --color-pale:#EAF1F8; --color-ink:#18283A; --color-muted:#657386; }
+body { background:var(--color-ivory); color:var(--color-ink); font-family:Inter,sans-serif; }
+h1,h2,h3 { font-family:Manrope,sans-serif; font-weight:800; color:var(--color-navy); }
+@layer components {
+  .wrap { @apply mx-auto max-w-[1440px] px-5 lg:px-10; }
+  .btn { @apply inline-block rounded-full px-6 py-3 text-sm font-semibold transition hover:-translate-y-0.5; }
+}
+.reveal { opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity:1; transform:none; }
+.route { stroke-dasharray:6 8; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior:smooth; } .route { animation:dash 2s linear infinite; } .pulse { animation:glow 2.4s ease-in-out infinite; } }
+@keyframes dash { to { stroke-dashoffset:-28; } }
+@keyframes glow { 50% { opacity:.15; } }
+.orbit { transform-origin:100px 100px; }
+@media (prefers-reduced-motion: no-preference) { .orbit { animation:spin 18s linear infinite; } }
+@keyframes spin { to { transform:rotate(360deg); } }

@@ -1,0 +1,2 @@
+export const fields = [["title","Job Title"],["description","Job Description"],["responsibilities","Responsibilities"],["skills","Required Skills"],["qualification","Qualification"],["experience","Experience Required"],["location","Job Location"],["salary","Salary Range (optional)"],["openings","Openings (optional)"],["deadline","Application Deadline"]];
+export const types = ["Full Time","Part Time","Contract","Internship"];
