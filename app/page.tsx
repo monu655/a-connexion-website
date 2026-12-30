@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "./site";
+import Globe from "./globe";
 import { openJobs } from "./db";
 import Icon, { IconName } from "./svg-icon";
 const si: IconName[] = ["people","people","head","code"];
@@ -53,7 +54,7 @@ export default async function Home() {
             </ul>
             <Link href="/about" className="btn bg-blue text-white">About Us →</Link>
           </div>
-          <img src="/img/map.webp" alt="Illustration of worldwide connections" loading="lazy" className="w-full mix-blend-multiply" />
+          <Globe />
           <div className="rounded-2xl bg-white p-5 shadow-md">
             <h2 className="text-lg">Latest Job Opportunities</h2>
             {jobs.length === 0 && <p className="py-3 text-sm text-muted">No openings right now.</p>}
