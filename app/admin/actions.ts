@@ -2,7 +2,7 @@
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { db } from "../db";
+import { query } from "../db";
 import { isAdmin, makeToken } from "../auth";
 import { fields } from "./fields";
 async function guard() { if (!isAdmin((await cookies()).get("admin")?.value)) throw new Error("Unauthorized"); }
@@ -24,9 +24,10 @@ export async function saveJob(d: FormData) {
   const cols = [...fields.map(f => f[0]), "category", "type", "status", "hot"];
   const vals = cols.map(c => c === "hot" ? (d.get(c) ? 1 : 0) : String(d.get(c) ?? "").trim());
   const id = Number(d.get("id"));
-  if (id) db.prepare(`UPDATE jobs SET ${cols.map(c => c + "=?")} WHERE id=?`).run(...vals, id);
-  else db.prepare(`INSERT INTO jobs(${cols}) VALUES(${cols.map(() => "?")})`).run(...vals);
+  if (!String(d.get("title") ?? "").trim()) redirect("/admin?tab=add");
+  if (id) await query(`UPDATE jobs SET ${cols.map(c => c + "=?")} WHERE id=?`, ...vals, id);
+  else await query(`INSERT INTO jobs(${cols}) VALUES(${cols.map(() => "?")})`, ...vals);
   revalidatePath("/careers"); redirect("/admin");
 }
-export async function deleteJob(d: FormData) { await guard(); db.prepare("DELETE FROM jobs WHERE id=?").run(Number(d.get("id"))); revalidatePath("/admin"); }
-export async function setStatus(d: FormData) { await guard(); db.prepare("UPDATE applications SET status=? WHERE id=?").run(String(d.get("status")), Number(d.get("id"))); revalidatePath("/admin"); }
+export async function deleteJob(d: FormData) { await guard(); await query("DELETE FROM jobs WHERE id=?", Number(d.get("id"))); revalidatePath("/admin"); }
+export async function setStatus(d: FormData) { await guard(); if (!["New","Shortlisted","Rejected"].includes(String(d.get("status")))) return; await query("UPDATE applications SET status=? WHERE id=?", String(d.get("status")), Number(d.get("id"))); revalidatePath("/admin"); }

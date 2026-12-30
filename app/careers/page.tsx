@@ -1,24 +1,24 @@
 import { redirect } from "next/navigation";
 import Icon from "../svg-icon";
 import { site } from "../site";
-import { db, openJobs, Job } from "../db";
+import { query, openJobs, Job } from "../db";
 import { types } from "../admin/fields";
 import { tooMany } from "../limit";
 export const dynamic = "force-dynamic";
 async function apply(d: FormData) {
   "use server";
-  const job = openJobs().find(j => j.id === Number(d.get("id")));
+  const job = (await openJobs()).find(j => j.id === Number(d.get("id")));
   const v = ["name","email","phone","message"].map(k => String(d.get(k) ?? "").trim().slice(0, 2000));
   if (!job || !v[0] || !/^\S+@\S+\.\S+$/.test(v[1])) redirect("/careers");
   if (await tooMany("apply")) redirect("/careers");
-  if (db.prepare("SELECT 1 FROM applications WHERE job=? AND lower(email)=lower(?)").get(job.title, v[1])) redirect("/careers?sent=1");
-  db.prepare("INSERT INTO applications(job,name,email,phone,message) VALUES(?,?,?,?,?)").run(job.title, ...v);
+  if ((await query("SELECT 1 FROM applications WHERE job=? AND lower(email)=lower(?)", job.title, v[1])).length) redirect("/careers?sent=1");
+  await query("INSERT INTO applications(job,name,email,phone,message) VALUES(?,?,?,?,?)", job.title, ...v);
   redirect("/careers?sent=1");
 }
 const box = "rounded-lg border border-slate-300 bg-white p-2";
 export default async function Careers({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const { q = "", loc = "", type = "", sent } = await searchParams;
-  const all = openJobs();
+  const all = await openJobs();
   const list = all.filter(j => `${j.title} ${j.skills}`.toLowerCase().includes(q.toLowerCase()) && (!loc || j.location === loc) && (!type || j.type === type));
   const jobCard = (j: Job) => (<article key={j.id} className="border-l-4 border-blue bg-white p-6 shadow-md transition hover:-translate-y-1 hover:shadow-xl">
     <div className="flex items-start justify-between gap-3"><h3 className="text-xl">{j.title}</h3>{!!j.hot && <span className="shrink-0 rounded-full bg-brand px-3 py-1 text-xs font-bold text-white">Hot Job</span>}</div>

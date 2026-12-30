@@ -14,8 +14,8 @@ const services = [
 const highlights = ["Global Reach","Skilled Talent","Trusted Partner","Business Growth"];
 const benefits = ["Professional Approach","Flexible Solutions","Dedicated Support","Global Perspective","Commitment to Quality","Long-Term Partnership"];
 export const dynamic = "force-dynamic";
-export default function Home() {
-  const jobs = openJobs().slice(0, 3);
+export default async function Home() {
+  const jobs = (await openJobs()).slice(0, 3);
   return (
       <main>
         <section className="relative bg-white">

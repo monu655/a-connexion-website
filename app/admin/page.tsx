@@ -1,15 +1,15 @@
 import Link from "next/link";
-import { db, Job } from "../db";
+import { query, Job } from "../db";
 import { saveJob, deleteJob, setStatus, logout } from "./actions";
 import { fields, types } from "./fields";
 export const dynamic = "force-dynamic";
 const box = "mt-1 w-full rounded-lg border border-slate-300 bg-white p-2";
 const panel = "rounded-xl bg-white p-5 shadow-sm";
-const rows = (t: string) => db.prepare(`SELECT * FROM ${t} ORDER BY id DESC`).all() as unknown as Job[];
+const rows = (t: string) => query(`SELECT * FROM ${t} ORDER BY id DESC`);
 const menu = [["dashboard","Dashboard"],["jobs","All Jobs"],["add","Add New Job"],["it","IT Jobs"],["nonit","Non-IT Jobs"],["applications","Applications"],["enquiries","Enquiries"]];
 export default async function Admin({ searchParams }: { searchParams: Promise<{ tab?: string; edit?: string }> }) {
   const { tab = "dashboard", edit } = await searchParams;
-  const jobs = rows("jobs"), apps = rows("applications"), enq = rows("enquiries");
+  const [jobs, apps, enq] = await Promise.all([rows("jobs"), rows("applications"), rows("enquiries")]);
   const job = jobs.find(j => j.id === Number(edit));
   const list = jobs.filter(j => tab === "it" ? j.category === "IT" : tab === "nonit" ? j.category === "Non-IT" : true);
   const title = menu.find(m => m[0] === tab)?.[1] ?? "Dashboard";
