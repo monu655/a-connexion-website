@@ -35,5 +35,16 @@ export default async function Service({ params, searchParams }: { params: Promis
       <section id="enquiry" className="scroll-mt-32"><H>Contact and Enquiry</H>
         <p className="mb-4">Email <a className="font-semibold text-blue underline" href={`mailto:${site.email}`}>{site.email}</a>{site.phone && <> or call <a className="text-blue underline" href={`tel:${site.phone}`}>{site.phone}</a></>}</p>
         <Enquiry key={t+slug} type={t} service={s.title} /></section>
-    </div></main>);
+    </div>
+    <section className="border-t-4 border-brand bg-navy py-14 text-center text-white">
+      <div className="wrap">
+        <h2 className="text-2xl uppercase !text-white sm:text-4xl">Let’s Build a Successful Partnership</h2>
+        <span className="mx-auto mt-3 block h-1 w-20 bg-brand" />
+        <p className="mx-auto mt-6 max-w-3xl text-lg font-semibold">Whether you need dedicated IT professionals on our payroll or a complete software development solution, A-CONNEXION is ready to deliver.</p>
+        <p className="mx-auto mt-4 max-w-3xl text-white/85">We invite international businesses to share their requirements with us and explore the advantages of outsourcing to India through a reliable, experienced and cost-effective partner.</p>
+        <p className="mx-auto mt-6 max-w-3xl border-y border-white/20 py-4 text-xl font-extrabold text-[#8CC0EE] sm:text-2xl">A-CONNEXION – Your Extended Workforce. Your Technology Partner.</p>
+        <Link href="?type=Requirement#enquiry" className="btn mt-6 bg-brand">Share Your Requirements →</Link>
+      </div>
+    </section>
+  </main>);
 }
