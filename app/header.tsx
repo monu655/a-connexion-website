@@ -4,10 +4,12 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { site } from "./site";
 import { services } from "./data";
+import Icon from "./svg-icon";
 const nav = [["Home","/"],["About Us","/about"],["Services","/services"],["Careers","/careers"],["Gallery","/gallery"],["Contact Us","/contact"]];
 export default function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const [svc, setSvc] = useState(false);
   const on = (h: string) => (h === "/" ? path === h : path.startsWith(h));
   const close = () => setOpen(false);
   return (<>
@@ -34,8 +36,15 @@ export default function Header() {
       </div>
       {open && <nav className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-auto bg-white px-5 pb-6 shadow-2xl xl:hidden">
         {nav.map(([n,h]) => <div key={h} className="border-b border-pale">
-          <Link href={h} onClick={close} className={`flex justify-between py-4 text-base font-semibold ${on(h) ? "text-brand" : "text-navy"}`}>{n}<span aria-hidden="true">›</span></Link>
-          {h==="/services" && <div className="pb-3 pl-4">{services.map(s => <Link key={s.slug} href={`/services/${s.slug}`} onClick={close} className="block py-2 text-sm text-muted">{s.title}</Link>)}</div>}
+          {h !== "/services" ? <Link href={h} onClick={close} className={`flex justify-between py-4 text-base font-semibold ${on(h) ? "text-brand" : "text-navy"}`}>{n}<span aria-hidden="true">›</span></Link> : <>
+            <button onClick={() => setSvc(!svc)} aria-expanded={svc} className={`flex w-full justify-between py-4 text-base font-semibold ${on(h) ? "text-brand" : "text-navy"}`}>{n}<span aria-hidden="true" className={`text-xl transition ${svc ? "rotate-90" : ""}`}>›</span></button>
+            {svc && <div className="grid gap-3 pb-4">
+              {services.map((s, i) => <Link key={s.slug} href={`/services/${s.slug}`} onClick={close} className="flex items-center gap-3 rounded-xl bg-gradient-to-r from-navy to-blue p-4 text-white shadow-md">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-white text-blue"><Icon n={(["people","globe","head","code"] as const)[i]} className="h-6 w-6" /></span>
+                <span className="flex-1 text-sm font-bold leading-snug">{s.title}</span><span aria-hidden="true" className="text-xl">›</span></Link>)}
+              <Link href="/services" onClick={close} className="py-1 text-center text-sm font-bold text-blue underline">View all services</Link>
+            </div>}
+          </>}
         </div>)}
         <Link href="/proposal" onClick={close} className="btn mt-5 w-full bg-brand text-center text-white">Request a Proposal →</Link>
       </nav>}
