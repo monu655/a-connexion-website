@@ -1,3 +1,4 @@
+import HeroMap from "./hero-map";
 import Link from "next/link";
 import { site } from "./site";
 import Globe from "./globe";
@@ -18,8 +19,9 @@ export default async function Home() {
   return (
       <main>
         <section className="relative isolate overflow-hidden bg-navy text-white">
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-cover bg-center" style={{ backgroundImage: "linear-gradient(90deg,rgba(20,45,78,.92),rgba(20,45,78,.6)), url(/photos/hero.jpg), url(/img/world.svg), linear-gradient(135deg,#397CB5,#142D4E 75%)" }} />
-          <div className="wrap py-12 text-center lg:py-24 lg:text-left">
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-cover bg-center" style={{ backgroundImage: "linear-gradient(90deg,rgba(20,45,78,.92),rgba(20,45,78,.6)), url(/photos/hero.jpg), linear-gradient(135deg,#397CB5,#142D4E 75%)" }} />
+          <HeroMap />
+          <div className="wrap relative py-8 text-center lg:py-24 lg:text-left">
             <p className="inline-block rounded-full border border-white/30 bg-white/10 px-4 py-1 text-xs font-semibold uppercase tracking-widest">Since 2005</p>
             <h1 className="my-5 text-[2rem] leading-tight !text-white sm:text-5xl">Building Better Teams.<br /><span className="text-[#8CC0EE]">Powering Better Businesses.</span></h1>
             <p className="mx-auto max-w-xl text-white/85 lg:mx-0">Connecting businesses with global talent, workforce solutions, customer operations and technology expertise.</p>
