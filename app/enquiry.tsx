@@ -14,6 +14,6 @@ export default function Enquiry({ type = "Enquiry", service = "" }: { type?: str
     <label>Service requirement<select name="service" required defaultValue={v.service ?? service} className={f}><option value="">Select a service</option>{services.map(s => <option key={s.slug}>{s.title}</option>)}<option>General Enquiry</option></select></label>
     <label className="sm:col-span-2">Message<textarea name="message" required rows={4} maxLength={2000} defaultValue={v.message} className={f} /></label>
     {res?.error && <p role="alert" className="text-brand sm:col-span-2">{res.error}</p>}
-    <button disabled={busy} className="btn bg-blue text-white">{busy ? "Sending..." : `Send ${type}`}</button>
+    <button disabled={busy} className="btn bg-brand text-base text-white sm:col-span-2">{busy ? "Sending..." : `Send ${type}`}</button>
   </form>);
 }

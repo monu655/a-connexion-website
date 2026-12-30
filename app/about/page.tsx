@@ -9,7 +9,7 @@ const expertise: [string,string,string,IconName][] = [["Recruitment & Talent Acq
 const pillars: [string,string,IconName][] = [["Quality","We focus on delivering professional recruitment and business support solutions.","gem"],["Commitment","We remain focused on understanding client requirements.","shield"],["Reliability","We value dependable business relationships and consistent support.","gear"],["Client Satisfaction","We aim to build long-term relationships through service and communication.","people"]];
 const at = (lon: number, lat: number) => [(lon + 180) / 0.36, (90 - lat) / 0.36];
 const india = at(78, 21);
-const places = [["USA",-98,39],["UK",-2,54],["Canada",-105,57],["Australia",134,-25]] as const;
+const places = [["USA",-98,39],["UK",-2,54],["Canada",-105,57],["Australia",134,-25],["UAE",54,24],["Europe",12,49],["Singapore",104,1],["Philippines",122,13]] as const;
 const label = "text-xs font-bold uppercase tracking-[0.25em] text-brand";
 const big = "text-3xl md:text-5xl leading-tight";
 export const revalidate = 3600;
@@ -58,7 +58,7 @@ export default function About() {
 
     <section className="bg-navy py-20 text-white"><div className="wrap"><h2 className={`${big} !text-white`}>Local Expertise. International Connections.</h2>
       <p className="mt-4 max-w-xl">Supporting recruitment and business requirements across domestic and international markets.</p>
-      <svg viewBox="0 40 1000 360" className="mt-8 w-full" role="img" aria-label="Map showing India, USA, UK, Canada and Australia">
+      <svg viewBox="0 40 1000 360" className="mt-8 w-full" role="img" aria-label="Map showing India, USA, UK, Canada, Australia, UAE, Europe, Singapore and Philippines">
         <image href="/img/world.svg" x="0" y="40" width="1000" height="360" />
         {places.map(([n,lon,lat]) => { const [x,y] = at(lon,lat); return <path key={n} className="route" fill="none" stroke="#fff" strokeOpacity=".7" d={`M${india} Q${(x+india[0])/2} ${Math.min(y,india[1])-70} ${x},${y}`} />; })}
         {[["India",78,21] as const, ...places].map(([n,lon,lat]) => { const [x,y] = at(lon,lat); return <g key={n}><circle className="pulse" cx={x} cy={y} r="11" fill="#D71920" opacity=".4" /><circle cx={x} cy={y} r="4" fill="#D71920" /><text x={x+10} y={y-8} fill="#fff" fontSize="15" fontWeight="700">{n}</text></g>; })}

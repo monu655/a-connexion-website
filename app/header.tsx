@@ -18,8 +18,8 @@ export default function Header() {
       </div>
     </div>
     <header className="sticky top-0 z-30 border-b-2 border-brand bg-white shadow-sm">
-      <div className="wrap flex h-16 items-center justify-between xl:h-24">
-        <Link href="/" onClick={close}><img src="/img/logo.png" alt="A-CONNEXION Tech International" className="h-12 w-auto xl:h-20" /></Link>
+      <div className="wrap flex h-[4.5rem] items-center justify-between xl:h-28">
+        <Link href="/" onClick={close}><img src="/img/logo.png" alt="A-CONNEXION Tech International" className="h-14 w-auto sm:h-16 xl:h-24" /></Link>
         <nav className="hidden gap-2 text-sm font-semibold text-navy xl:flex">
           {nav.map(([n,h]) => <div key={h} className="group relative">
             <Link href={h} className={`block rounded-full px-4 py-2 ${on(h) ? "bg-blue text-white" : "hover:bg-pale"}`}>{n}{h==="/services" && " ▾"}</Link>

@@ -43,7 +43,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
         <button className="btn bg-navy text-white sm:col-span-2">{job ? "Update Job" : "Save Job"}</button>
       </form>}
       {tab === "applications" && (apps.length === 0 ? empty("No applications yet.") : <div className="grid gap-3">{apps.map(a => (
-        <form key={a.id} action={setStatus} className={panel}><b>{a.name}</b> for {a.job}<p className="text-sm">{a.email} | {a.phone}</p><p className="my-2">{a.message}</p>
+        <form key={a.id} action={setStatus} className={panel}><b>{a.name}</b> for {a.job}<p className="text-sm">{a.email} | {a.phone}</p><p className="my-2">{a.message}</p><a href={`/admin/cv/${a.id}`} className="mb-2 block font-semibold text-blue underline">Download CV</a>
           <input type="hidden" name="id" value={a.id} /><select name="status" defaultValue={a.status} className="rounded border p-1">{["New","Shortlisted","Rejected"].map(s => <option key={s}>{s}</option>)}</select> <button className="ml-2 font-semibold text-blue">Update</button></form>))}</div>)}
       {tab === "enquiries" && (enq.length === 0 ? empty("No enquiries yet.") : <div className="grid gap-3">{enq.map(e => (
         <div key={e.id} className={panel}><b>{e.type}: {e.service}</b><p className="text-sm">{e.name} | {e.company} | {e.email} | {e.phone} | {e.country}</p><p className="my-2">{e.message}</p><p className="text-xs text-muted">{e.created} UTC</p></div>))}</div>)}

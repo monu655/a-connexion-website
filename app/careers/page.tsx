@@ -4,6 +4,7 @@ import { site } from "../site";
 import { query, openJobs, Job } from "../db";
 import { types } from "../admin/fields";
 import { tooMany } from "../limit";
+import { notify } from "../mail";
 export const dynamic = "force-dynamic";
 async function apply(d: FormData) {
   "use server";
@@ -12,12 +13,18 @@ async function apply(d: FormData) {
   if (!job || !v[0] || !/^\S+@\S+\.\S+$/.test(v[1])) redirect("/careers");
   if (await tooMany("apply")) redirect("/careers");
   if ((await query("SELECT 1 FROM applications WHERE job=? AND lower(email)=lower(?)", job.title, v[1])).length) redirect("/careers?sent=1");
+  const cv = d.get("cv");
+  if (!(cv instanceof File) || !cv.size || cv.size > 3 * 1024 * 1024 || !/\.(pdf|docx?)$/i.test(cv.name)) redirect("/careers?cv=bad");
+  const file = { filename: cv.name.replace(/[^\w. -]/g, "_").slice(-80), content: Buffer.from(await cv.arrayBuffer()).toString("base64") };
   await query("INSERT INTO applications(job,name,email,phone,message) VALUES(?,?,?,?,?)", job.title, ...v);
+  const [row] = await query("SELECT max(id) AS id FROM applications WHERE job=? AND email=?", job.title, v[1]);
+  await query("INSERT OR REPLACE INTO cvs(application,name,data) VALUES(?,?,?)", row.id, file.filename, file.content);
+  await notify(`New job application: ${job.title}`, v[1], `Job: ${job.title}\nName: ${v[0]}\nEmail: ${v[1]}\nPhone: ${v[2]}\n${v[3]}`, [file]);
   redirect("/careers?sent=1");
 }
 const box = "rounded-lg border border-slate-300 bg-white p-2";
 export default async function Careers({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
-  const { q = "", loc = "", type = "", sent } = await searchParams;
+  const { q = "", loc = "", type = "", sent, cv } = await searchParams;
   const all = await openJobs();
   const list = all.filter(j => `${j.title} ${j.skills}`.toLowerCase().includes(q.toLowerCase()) && (!loc || j.location === loc) && (!type || j.type === type));
   const jobCard = (j: Job) => (<article key={j.id} className="border-l-4 border-blue bg-white p-6 shadow-md transition hover:-translate-y-1 hover:shadow-xl">
@@ -30,6 +37,7 @@ export default async function Careers({ searchParams }: { searchParams: Promise<
       <form action={apply} className="mt-3 grid gap-2"><input type="hidden" name="id" value={j.id} />
         <input name="name" required placeholder="Name" aria-label="Name" className={box} /><input name="email" type="email" required placeholder="Email" aria-label="Email" className={box} />
         <input name="phone" placeholder="Phone" aria-label="Phone" className={box} /><textarea name="message" placeholder="Your experience" aria-label="Your experience" className={box} />
+        <label className="text-sm font-semibold">Upload CV (PDF or Word, max 3 MB)<input name="cv" type="file" accept=".pdf,.doc,.docx" required className={box + " mt-1 w-full"} /></label>
         <button className="btn bg-blue text-white">Submit</button></form></details>
   </article>);
   const sections = [["IT","IT Jobs","Software, web and technical support roles.","code","bg-gradient-to-r from-navy to-blue"],["Non-IT","Non-IT Jobs","HR, recruitment, BPO, sales and operations roles.","people","bg-navy border-b-4 border-brand"]] as const;
@@ -42,6 +50,7 @@ export default async function Careers({ searchParams }: { searchParams: Promise<
         <select name="loc" defaultValue={loc} aria-label="Location" className={box}><option value="">All locations</option>{[...new Set(all.map(j => j.location))].map(l => <option key={l}>{l}</option>)}</select>
         <select name="type" defaultValue={type} aria-label="Employment type" className={box}><option value="">All types</option>{types.map(t => <option key={t}>{t}</option>)}</select>
         <button className="btn bg-brand text-white">Search Jobs</button></form>
+      {cv && <p role="alert" className="mt-4 bg-white p-4 font-semibold text-brand">Please upload a PDF or Word CV under 3 MB.</p>}
       {sent && <p role="status" className="mt-4 bg-pale p-4 font-semibold">Your application has been received.</p>}
     </div>
     <div className="wrap py-12">

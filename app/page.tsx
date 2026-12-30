@@ -24,7 +24,7 @@ export default async function Home() {
           <div className="wrap relative py-8 text-center lg:py-24 lg:text-left">
             <p className="inline-block rounded-full border border-white/30 bg-white/10 px-4 py-1 text-xs font-semibold uppercase tracking-widest">Since 2005</p>
             <h1 className="my-5 text-[2rem] leading-tight !text-white sm:text-5xl">Building Better Teams.<br /><span className="text-[#8CC0EE]">Powering Better Businesses.</span></h1>
-            <p className="mx-auto max-w-xl text-white/85 lg:mx-0">Connecting businesses with global talent, workforce solutions, customer operations and technology expertise.</p>
+            <p className="mx-auto max-w-xl text-white/85 lg:mx-0">Connecting Businesses With Global Talent, Workforce Solutions, Customer Operations And Technology Expertise.</p>
             <div className="mt-7 grid gap-3 sm:flex sm:justify-center lg:justify-start">
               <Link href="/proposal" className="btn bg-brand text-center">Discuss Your Requirements →</Link>
               <Link href="/services" className="btn border border-white/60 text-center">Explore Our Services</Link>

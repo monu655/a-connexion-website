@@ -3,4 +3,4 @@ const headers = [
   ["Permissions-Policy","camera=(), microphone=(), geolocation=()"], ["Strict-Transport-Security","max-age=31536000"],
   ["Content-Security-Policy","object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' mailto:"],
 ].map(([key, value]) => ({ key, value }));
-export default { poweredByHeader: false, outputFileTracingIncludes: { "/gallery": ["./public/gallery/**"] }, headers: async () => [{ source: "/:path*", headers }] };
+export default { poweredByHeader: false, experimental: { serverActions: { bodySizeLimit: "4mb" } }, outputFileTracingIncludes: { "/gallery": ["./public/gallery/**"] }, headers: async () => [{ source: "/:path*", headers }] };

@@ -1,6 +1,7 @@
 import { createClient, InValue } from "@libsql/client";
 const client = createClient({ url: process.env.TURSO_DATABASE_URL || "file:jobs.db", authToken: process.env.TURSO_AUTH_TOKEN });
-const schema = `CREATE TABLE IF NOT EXISTS jobs(id INTEGER PRIMARY KEY, title TEXT NOT NULL, category TEXT NOT NULL CHECK(category IN ('IT','Non-IT')),
+const schema = `CREATE TABLE IF NOT EXISTS cvs(application INTEGER PRIMARY KEY, name TEXT, data TEXT);
+CREATE TABLE IF NOT EXISTS jobs(id INTEGER PRIMARY KEY, title TEXT NOT NULL, category TEXT NOT NULL CHECK(category IN ('IT','Non-IT')),
  description TEXT, responsibilities TEXT, skills TEXT, qualification TEXT, experience TEXT, location TEXT, type TEXT, salary TEXT, openings TEXT, deadline TEXT,
  status TEXT NOT NULL CHECK(status IN ('Published','Unpublished','Hidden')), hot INTEGER);
 CREATE TABLE IF NOT EXISTS applications(id INTEGER PRIMARY KEY, job TEXT, name TEXT, email TEXT, phone TEXT, message TEXT, status TEXT DEFAULT 'New');
