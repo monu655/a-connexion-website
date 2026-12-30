@@ -27,11 +27,11 @@ export default function Widgets() {
       </div></div>}
     <div className="hidden flex-col items-end gap-3 sm:flex">
     {site.whatsapp && <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer" aria-label="WhatsApp" className={`${round} bg-[#25D366]`}><Svg d="M3 21l1.6-4.8A9 9 0 1 1 8 19.500zM9 8c0 4 3 7 7 7l1-2-2.500-1-1 1c-1.500-.500-2.500-1.500-3-3l1-1-1-2.500z" /></a>}
-    <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${site.email}&su=Website%20enquiry`} target="_blank" rel="noreferrer" aria-label="Email us with Gmail" className={`${round} border border-slate-200 bg-white`}><img src="/img/gmail.png" alt="" className="h-7 w-7 object-contain" /></a>
+    <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${site.email}&su=Website%20enquiry`} target="_blank" rel="noreferrer" aria-label="Email us" className={`${round} bg-[#EA4335]`}><Svg d="M3 6h18v12H3zM3 7l9 7 9-7" /></a>
     <button onClick={() => setOpen(!open)} aria-label="Open chat box" aria-expanded={open} className={`${round} bg-[#0084FF]`}><Svg d="M4 4h16v12H9l-5 4zM8 9h8M8 12h5" /></button>
     </div>
     <nav aria-label="Quick contact" className="fixed inset-x-0 bottom-0 flex divide-x divide-white/20 bg-navy pb-[env(safe-area-inset-bottom)] text-center text-sm font-bold text-white shadow-2xl sm:hidden">
-      <a href={`mailto:${site.email}`} className="flex flex-1 items-center justify-center gap-2 bg-white py-4 text-navy"><img src="/img/gmail.png" alt="" className="h-5 w-5 object-contain" />Email</a>
+      <a href={`mailto:${site.email}`} className="flex flex-1 items-center justify-center gap-2 bg-[#EA4335] py-4">Email</a>
       {site.whatsapp && <a href={`https://wa.me/${site.whatsapp}`} className="flex-1 bg-[#25D366] py-4">WhatsApp</a>}
       <button onClick={() => setOpen(!open)} aria-expanded={open} className="flex-1 bg-[#0084FF] py-4">Chat</button>
       <Link href="/proposal" className="flex-1 bg-brand py-4">Enquire</Link>
