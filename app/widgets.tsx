@@ -10,7 +10,7 @@ export default function Widgets() {
   const [open, setOpen] = useState(false);
   const [res, action, busy] = useActionState(sendChat, null);
   const v = res?.values ?? {};
-  return (<div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+  return (<div className="fixed bottom-20 right-3 z-20 flex flex-col items-end gap-3 sm:bottom-5 sm:right-5">
     {open && <div role="dialog" aria-label="Chat box" className="max-h-[65vh] w-[min(20rem,calc(100vw-2.5rem))] overflow-auto rounded-2xl bg-white shadow-2xl">
       <div className="flex items-center justify-between border-b-4 border-brand bg-navy p-4 text-white"><b>Send us a message</b><button onClick={() => setOpen(false)} aria-label="Close chat">✕</button></div>
       <div className="grid gap-3 p-4">
@@ -24,8 +24,16 @@ export default function Widgets() {
           {res?.error && <p role="alert" className="text-sm text-brand">{res.error}</p>}
           <button disabled={busy} className="btn bg-navy text-white">{busy ? "Sending..." : "Send"}</button></form>}
       </div></div>}
+    <div className="hidden flex-col items-end gap-3 sm:flex">
     {site.whatsapp && <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer" aria-label="WhatsApp" className={`${round} bg-blue`}><Svg d="M3 21l1.6-4.8A9 9 0 1 1 8 19.500zM9 8c0 4 3 7 7 7l1-2-2.500-1-1 1c-1.500-.500-2.500-1.500-3-3l1-1-1-2.500z" /></a>}
     <a href={`mailto:${site.email}`} aria-label="Email us" className={`${round} bg-brand`}><Svg d="M3 6h18v12H3zM3 7l9 7 9-7" /></a>
     <button onClick={() => setOpen(!open)} aria-label="Open chat box" aria-expanded={open} className={`${round} bg-navy`}><Svg d="M4 4h16v12H9l-5 4zM8 9h8M8 12h5" /></button>
+    </div>
+    <nav aria-label="Quick contact" className="fixed inset-x-0 bottom-0 flex divide-x divide-white/20 bg-navy pb-[env(safe-area-inset-bottom)] text-center text-sm font-bold text-white shadow-2xl sm:hidden">
+      <a href={`mailto:${site.email}`} className="flex-1 py-4">Email</a>
+      {site.whatsapp && <a href={`https://wa.me/${site.whatsapp}`} className="flex-1 py-4">WhatsApp</a>}
+      <button onClick={() => setOpen(!open)} aria-expanded={open} className="flex-1 py-4">Chat</button>
+      <Link href="/proposal" className="flex-1 bg-brand py-4">Enquire</Link>
+    </nav>
   </div>);
 }

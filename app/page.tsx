@@ -2,7 +2,6 @@ import Link from "next/link";
 import { site } from "./site";
 import { openJobs } from "./db";
 import Icon, { IconName } from "./svg-icon";
-const hi: IconName[] = ["globe","people","shield","chart"];
 const si: IconName[] = ["people","people","head","code"];
 const bi: IconName[] = ["shield","gear","head","globe","gem","people"];
 const services = [
@@ -11,28 +10,28 @@ const services = [
   ["Call Centre & BPO Services","Deliver exceptional customer experiences.","/services/bpo"],
   ["IT Outsourcing & Software Development","Innovative technology solutions for growth.","/services/it-outsourcing"],
 ];
-const highlights = ["Global Reach","Skilled Talent","Trusted Partner","Business Growth"];
 const benefits = ["Professional Approach","Flexible Solutions","Dedicated Support","Global Perspective","Commitment to Quality","Long-Term Partnership"];
 export const dynamic = "force-dynamic";
 export default async function Home() {
   const jobs = (await openJobs()).slice(0, 3);
   return (
       <main>
-        <section className="relative bg-white">
-          <div aria-hidden="true" className="h-44 bg-navy bg-cover bg-center sm:h-64 lg:absolute lg:right-0 lg:top-0 lg:h-full lg:w-[48%] lg:[mask-image:linear-gradient(to_right,transparent,black_18%)]" style={{ backgroundImage: "url(/photos/hero.jpg), url(/img/world.svg), linear-gradient(135deg,#397CB5,#142D4E 75%)" }} />
-          <div className="wrap relative py-10">
-            <h1 className="text-3xl sm:text-4xl xl:text-[2.75rem] leading-tight">Building Better Teams.<br />
-              <span className="text-blue">Powering Better Businesses.</span></h1>
-            <div className="mt-1 h-1 w-28 rounded bg-brand" />
-            <p className="mt-4 max-w-lg text-base font-medium text-navy">Connecting businesses with global talent, workforce solutions, customer operations and technology expertise.</p>
-            <div className="mt-6 flex flex-wrap gap-4">
-              <Link href="/proposal" className="btn bg-blue text-white">Discuss Your Requirements →</Link>
-              <Link href="/services" className="btn border border-navy text-navy">Explore Our Services</Link>
+        <section className="relative isolate overflow-hidden bg-navy text-white">
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-cover bg-center" style={{ backgroundImage: "linear-gradient(90deg,rgba(20,45,78,.92),rgba(20,45,78,.6)), url(/photos/hero.jpg), url(/img/world.svg), linear-gradient(135deg,#397CB5,#142D4E 75%)" }} />
+          <div className="wrap py-12 text-center lg:py-24 lg:text-left">
+            <p className="inline-block rounded-full border border-white/30 bg-white/10 px-4 py-1 text-xs font-semibold uppercase tracking-widest">Since 2005</p>
+            <h1 className="my-5 text-[2rem] leading-tight !text-white sm:text-5xl">Building Better Teams.<br /><span className="text-[#8CC0EE]">Powering Better Businesses.</span></h1>
+            <p className="mx-auto max-w-xl text-white/85 lg:mx-0">Connecting businesses with global talent, workforce solutions, customer operations and technology expertise.</p>
+            <div className="mt-7 grid gap-3 sm:flex sm:justify-center lg:justify-start">
+              <Link href="/proposal" className="btn bg-brand text-center">Discuss Your Requirements →</Link>
+              <Link href="/services" className="btn border border-white/60 text-center">Explore Our Services</Link>
             </div>
-            <ul className="mt-8 flex flex-wrap divide-x divide-slate-300 text-sm font-semibold">
-              {highlights.map((t,i) => <li key={t} className="flex items-center gap-2 px-4 first:pl-0"><span className="text-blue"><Icon n={hi[i]} /></span><span className="w-16 leading-tight">{t}</span></li>)}
-            </ul>
           </div>
+        </section>
+        <section aria-label="Company highlights" className="wrap relative -mt-5">
+          <dl className="grid grid-cols-3 divide-x divide-pale rounded-xl bg-white py-5 text-center shadow-xl">
+            {[["2005","Established"],["350+","Workforce"],["4","International markets"]].map(([n,l]) => <div key={l} className="flex flex-col-reverse px-2"><dt className="text-[11px] font-semibold uppercase text-muted sm:text-xs">{l}</dt><dd className="text-2xl font-extrabold text-blue sm:text-4xl">{n}</dd></div>)}
+          </dl>
         </section>
 
         <section id="services" className="wrap relative grid gap-4 py-4 sm:grid-cols-2 xl:grid-cols-4">
