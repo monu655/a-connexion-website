@@ -39,14 +39,14 @@ export default function Widgets() {
       </div></div>}
     <div className="hidden flex-col items-end gap-3 sm:flex">
     {site.whatsapp && <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer" aria-label="WhatsApp" className={`${round} bg-[#25D366]`}><Fill d={whatsappPath} /></a>}
-    <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${site.email}&su=Website%20enquiry`} target="_blank" rel="noreferrer" aria-label="Email us" className={`${round} border border-slate-200 bg-white text-[#EA4335]`}><Fill d={gmailPath} /></a>
+    <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${site.email}&su=Website%20enquiry`} target="_blank" rel="noreferrer" aria-label="Email us" className={`${round} border border-slate-200 bg-white text-[#EA4335]`}><Fill d={gmailPath} c="h-7 w-7 text-[#EA4335]" /></a>
     <button onClick={() => setOpen(!open)} aria-label="Open chat box" aria-expanded={open} className={`${round} bg-[#0084FF]`}><Svg d="M4 4h16v12H9l-5 4zM8 9h8M8 12h5" /></button>
     </div>
     {!open && <div className="flex flex-col items-end gap-3 sm:hidden">
       {fab && <>
         {[["WhatsApp", `https://wa.me/${site.whatsapp}`, "bg-[#25D366] text-white", whatsappPath],
           ["Email", `mailto:${site.email}`, "bg-white text-[#EA4335] border border-slate-200", gmailPath]].map(([n, h, k, d]) => (
-          <a key={n} href={h} onClick={() => setFab(false)} className="flex items-center gap-3"><span className="rounded-full bg-white px-3 py-1 text-sm font-semibold text-navy shadow-lg">{n}</span><span className={`${round} ${k}`}><Fill d={d} /></span></a>))}
+          <a key={n} href={h} onClick={() => setFab(false)} className="flex items-center gap-3"><span className="rounded-full bg-white px-3 py-1 text-sm font-semibold text-navy shadow-lg">{n}</span><span className={`${round} ${k}`}><Fill d={d} c={n === "Email" ? "h-6 w-6 text-[#EA4335]" : "h-7 w-7"} /></span></a>))}
         <button onClick={() => { setFab(false); setOpen(true); }} className="flex items-center gap-3"><span className="rounded-full bg-white px-3 py-1 text-sm font-semibold text-navy shadow-lg">Chat</span><span className={`${round} bg-[#0084FF]`}><Svg d="M4 4h16v12H9l-5 4zM8 9h8M8 12h5" /></span></button>
       </>}
       <button onClick={() => setFab(!fab)} aria-expanded={fab} aria-label="Contact options" className={`${round} bg-brand`}><Svg d={fab ? "M6 6l12 12M18 6L6 18" : "M4 4h16v12H9l-5 4zM8 10h.01M12 10h.01M16 10h.01"} /></button>
