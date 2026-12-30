@@ -18,7 +18,7 @@ export default function About() {
   return (<main className="overflow-hidden bg-white">
     <Fx />
     <section className="relative isolate overflow-hidden bg-navy text-white">
-      <div role="img" aria-label="Illustrative corporate team" className="h-72 bg-cover bg-top lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[58%] lg:[mask-image:linear-gradient(to_right,transparent,black_35%)]" style={{ backgroundImage: "url(/photos/hero.jpg), url(/img/hero.webp)" }} />
+      <div role="img" aria-hidden="true" className="h-72 bg-cover bg-top lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[58%] lg:[mask-image:linear-gradient(to_right,transparent,black_35%)]" style={{ backgroundImage: "url(/photos/hero.jpg), url(/img/world.svg), linear-gradient(135deg,#245B91,#142D4E 75%)" }} />
       <div className="wrap relative flex flex-col justify-center py-10 lg:min-h-[max(27rem,calc(100vh-13rem))]">
         <div className="max-w-2xl" data-reveal><p className="text-xs font-bold uppercase tracking-[0.25em] text-white/70"><span className="mr-3 inline-block h-0.5 w-10 bg-brand align-middle" />About A-CONNEXION | Established 2005</p>
           <h1 className="my-5 text-4xl leading-[1.08] !text-white sm:text-5xl xl:text-6xl">Building Connections.<br /><span className="text-[#8CC0EE]">Beyond Borders.</span></h1>

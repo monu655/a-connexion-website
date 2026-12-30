@@ -19,7 +19,7 @@ export default async function Home() {
   return (
       <main>
         <section className="relative bg-white">
-          <img src="/img/hero.webp" alt="Indian corporate team with a world connectivity map" className="w-full lg:absolute lg:right-0 lg:top-0 lg:h-full lg:w-[60%] lg:object-cover lg:object-[20%_top] lg:[mask-image:linear-gradient(to_right,transparent,black_10%)]" />
+          <div aria-hidden="true" className="h-44 bg-navy bg-cover bg-center sm:h-64 lg:absolute lg:right-0 lg:top-0 lg:h-full lg:w-[48%] lg:[mask-image:linear-gradient(to_right,transparent,black_18%)]" style={{ backgroundImage: "url(/photos/hero.jpg), url(/img/world.svg), linear-gradient(135deg,#397CB5,#142D4E 75%)" }} />
           <div className="wrap relative py-10">
             <h1 className="text-3xl sm:text-4xl xl:text-[2.75rem] leading-tight">Building Better Teams.<br />
               <span className="text-blue">Powering Better Businesses.</span></h1>
@@ -38,7 +38,7 @@ export default async function Home() {
         <section id="services" className="wrap relative grid gap-4 py-4 sm:grid-cols-2 xl:grid-cols-4">
           {services.map(([t,d,h],i) => (
             <article key={t} className="relative min-h-44 overflow-hidden rounded-2xl bg-white p-5 shadow-md transition hover:-translate-y-1">
-              <img src={`/img/s${i+1}.webp`} alt="" loading="lazy" className="absolute inset-y-0 right-0 h-full w-1/2 object-cover [mask-image:linear-gradient(to_right,transparent,black_35%)]" />
+              <img src={`/img/${h.split("/").pop()}.svg`} alt="" loading="lazy" className="absolute inset-y-0 right-0 h-full w-1/2 object-cover [mask-image:linear-gradient(to_right,transparent,black_35%)]" />
               <div className="relative w-3/5"><span className="mb-2 grid h-12 w-12 place-items-center rounded-full bg-pale text-blue"><Icon n={si[i]} /></span><h3 className="text-base leading-snug">{t}</h3>
                 <p className="my-2 text-sm">{d}</p>
                 <Link href={h} className="text-sm font-semibold text-blue underline">Learn More →</Link></div>

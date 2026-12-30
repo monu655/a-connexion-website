@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useActionState, useState } from "react";
 import { sendChat } from "./enquiry-action";
 import { site } from "./site";
-const round = "grid h-14 w-14 place-items-center rounded-full text-white shadow-xl transition hover:scale-110";
+const round = "grid h-12 w-12 sm:h-14 sm:w-14 place-items-center rounded-full text-white shadow-xl transition hover:scale-110";
 const Svg = ({ d }: { d: string }) => <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
 const box = "w-full rounded-lg border border-slate-300 p-2 text-sm";
 export default function Widgets() {
