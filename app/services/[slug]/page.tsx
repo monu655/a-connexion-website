@@ -32,9 +32,17 @@ export default async function Service({ params, searchParams }: { params: Promis
       {slug !== "offshore-staffing" && <><H>Business Benefits</H>{list(c.benefits)}</>}
       <H>Who Can Benefit?</H>{list(c.who)}
       <H>Frequently Asked Questions</H>{c.faq.map(([q,a]) => <details key={q} className={`${card} mb-2`}><summary className="cursor-pointer font-bold">{q}</summary><p className="mt-2">{a}</p></details>)}
-      <section id="enquiry" className="scroll-mt-32"><H>Contact and Enquiry</H>
-        <p className="mb-4">Email <a className="font-semibold text-blue underline" href={`mailto:${site.email}`}>{site.email}</a>{site.phone && <> or call <a className="text-blue underline" href={`tel:${site.phone}`}>{site.phone}</a></>}</p>
-        <Enquiry key={t+slug} type={t} service={s.title} /></section>
+      <section id="enquiry" className="mt-12 scroll-mt-24 overflow-hidden rounded-2xl border-t-4 border-brand bg-white shadow-2xl lg:grid lg:grid-cols-[1fr_1.5fr]">
+        <div className="bg-navy p-6 text-white sm:p-8">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-white/70">Contact and Enquiry</p>
+          <h2 className="mt-3 text-3xl !text-white">Let’s Discuss Your Requirement</h2><span className="mt-3 block h-1 w-16 bg-brand" />
+          <p className="mt-4 text-white/85">You are enquiring about <b className="text-[#8CC0EE]">{s.title}</b>.</p>
+          <a href={`mailto:${site.email}`} className="mt-6 block rounded-xl border border-white/20 bg-white/10 p-4"><span className="block text-xs font-bold uppercase text-white/70">Email us</span><b className="break-all">{site.email}</b></a>
+          {site.phone && <a href={`tel:${site.phone}`} className="mt-3 block rounded-xl border border-white/20 bg-white/10 p-4"><span className="block text-xs font-bold uppercase text-white/70">Call us</span><b>{site.phone}</b></a>}
+          <div className="mt-3 rounded-xl border border-white/20 bg-white/10 p-4"><span className="block text-xs font-bold uppercase text-white/70">Office</span>Vashi, Navi Mumbai - 400704, India</div>
+        </div>
+        <div className="p-5 sm:p-8"><h3 className="mb-4 text-xl">Send your details</h3><Enquiry key={t+slug} type={t} service={s.title} /></div>
+      </section>
     </div>
     <section className="border-t-4 border-brand bg-navy py-14 text-center text-white">
       <div className="wrap">
