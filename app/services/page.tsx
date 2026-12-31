@@ -31,3 +31,4 @@ export default function Services() {
     })}</div>
   </main>);
 }
+export const metadata = { title: "Services" };

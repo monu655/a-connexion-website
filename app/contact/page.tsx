@@ -24,3 +24,4 @@ export default function Contact() {
     </div>
   </main>);
 }
+export const metadata = { title: "Contact Us" };

@@ -18,3 +18,4 @@ export default function Gallery() {
     <div className="wrap"><Grid items={items} /></div>
   </main>);
 }
+export const metadata = { title: "Gallery" };

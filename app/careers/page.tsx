@@ -66,3 +66,4 @@ export default async function Careers({ searchParams }: { searchParams: Promise<
     </div>
   </main>);
 }
+export const metadata = { title: "Careers" };

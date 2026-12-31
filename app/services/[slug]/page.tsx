@@ -56,3 +56,7 @@ export default async function Service({ params, searchParams }: { params: Promis
     </section>
   </main>);
 }
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  return { title: services.find(x => x.slug === slug)?.title, description: content[slug]?.intro };
+}

@@ -3,7 +3,7 @@ import Fx from "./fx";
 import HeroMap from "../hero-map";
 import Icon, { IconName } from "../svg-icon";
 import { site } from "../site";
-export const metadata = { title: "About A-CONNEXION | Established 2005" };
+export const metadata = { title: "About Us" };
 const stats = [[2005,"","Established"],[350,"+","Professionals"],[4,"","International markets mentioned"],[4,"","Core business verticals"]] as const;
 const journey = [["2005","The Beginning","A-CONNEXION was founded with a vision to deliver professional recruitment solutions."],["Growth","Growing Across India","Expanded recruitment operations and partnerships with Indian organisations."],["Global","Beyond Borders","Extended business relationships into the USA, UK, Canada and Australia."],["Today","Workforce & Business Solutions","Recruitment, staffing, payroll management, BPO and IT-related business support."]];
 const expertise: [string,string,string,IconName][] = [["Recruitment & Talent Acquisition","Sourcing, screening and shortlisting.","recruitment","people"],["Offshore Staffing & Workforce Management","Teams on our payroll, working on your projects.","offshore-staffing","globe"],["Payroll Management","Salary processing and records.","offshore-staffing","chart"],["Employee Background Verification","Checks that support hiring decisions.","recruitment","shield"],["Customer Service & BPO","Customer support and back office work.","bpo","head"],["IT Infrastructure & Software Development","Technology support and development.","it-outsourcing","code"]];
