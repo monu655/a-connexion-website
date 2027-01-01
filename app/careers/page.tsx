@@ -1,3 +1,4 @@
+import { Consent } from "../policy";
 import { redirect } from "next/navigation";
 import Icon from "../svg-icon";
 import { site } from "../site";
@@ -44,6 +45,7 @@ export default async function Careers({ searchParams }: { searchParams: Promise<
         <input name="name" required placeholder="Name" aria-label="Name" className={box} /><input name="email" type="email" required placeholder="Email" aria-label="Email" className={box} />
         <input name="phone" placeholder="Phone" aria-label="Phone" className={box} /><textarea name="message" placeholder="Your experience" aria-label="Your experience" className={box} />
         <label className="text-sm font-semibold">Upload CV (PDF or Word, max 3 MB)<input name="cv" type="file" accept=".pdf,.doc,.docx" required className={box + " mt-1 w-full"} /></label>
+        <Consent />
         <button className="btn bg-blue text-white">Submit</button></form></details>
   </article>);
   const sections = [["IT","IT Jobs","Software, web and technical support roles.","code","bg-gradient-to-r from-navy to-blue"],["Non-IT","Non-IT Jobs","HR, recruitment, BPO, sales and operations roles.","people","bg-navy border-b-4 border-brand"]] as const;

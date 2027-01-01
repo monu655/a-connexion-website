@@ -1,4 +1,5 @@
 "use client";
+import { Consent } from "./policy";
 import { useActionState, useEffect, useState } from "react";
 import { sendEnquiry } from "./enquiry-action";
 import { services } from "./data";
@@ -24,6 +25,7 @@ function Form({ type = "Enquiry", service = "", done }: Props & { done: () => vo
     <label>Service requirement<select key={v.service ?? service} name="service" required defaultValue={v.service ?? service} className={f}><option value="">Select a service</option>{services.map(s => <option key={s.slug}>{s.title}</option>)}<option>General Enquiry</option></select></label>
     <label className="sm:col-span-2">Message<textarea name="message" required rows={4} maxLength={2000} defaultValue={v.message} className={f} /></label>
     {res?.error && <p role="alert" className="text-brand sm:col-span-2">{res.error}</p>}
+    <Consent />
     <button disabled={busy} className="btn bg-brand text-base text-white sm:col-span-2">{busy ? "Sending..." : `Send ${type}`}</button>
   </form>);
 }

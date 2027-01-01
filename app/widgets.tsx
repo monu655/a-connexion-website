@@ -1,4 +1,5 @@
 "use client";
+import { Consent } from "./policy";
 import Link from "next/link";
 import { useActionState, useEffect, useState } from "react";
 import { sendChat } from "./enquiry-action";
@@ -23,6 +24,7 @@ function ChatForm({ done }: { done: () => void }) {
           <input name="phone" type="tel" placeholder="Your contact number" aria-label="Your contact number" className={box} />
           <textarea name="message" required rows={2} placeholder="Your message" aria-label="Your message" defaultValue={v.message} className={box} />
           {res?.error && <p role="alert" className="text-sm text-brand">{res.error}</p>}
+          <Consent />
           <button disabled={busy} className="btn bg-[#0084FF] text-white">{busy ? "Sending..." : "Send"}</button></form>;
 }
 export default function Widgets() {
