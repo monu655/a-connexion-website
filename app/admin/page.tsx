@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { query, Job } from "../db";
-import { saveJob, deleteJob, setStatus, logout, testEmail, deleteApplication } from "./actions";
+import { saveJob, deleteJob, setStatus, logout, testEmail, deleteApplication, deleteEnquiry } from "./actions";
 import { fields, types } from "./fields";
 export const dynamic = "force-dynamic";
 const box = "mt-1 w-full rounded-lg border border-slate-300 bg-white p-2";
@@ -10,6 +10,7 @@ const menu = [["dashboard","Dashboard"],["jobs","All Jobs"],["add","Add New Job"
 export default async function Admin({ searchParams }: { searchParams: Promise<{ tab?: string; edit?: string; mail?: string }> }) {
   const { tab = "dashboard", edit, mail } = await searchParams;
   const [jobs, apps, enq] = await Promise.all([rows("jobs"), rows("applications"), rows("enquiries")]);
+  const today = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
   const job = jobs.find(j => j.id === Number(edit));
   const list = jobs.filter(j => tab === "it" ? j.category === "IT" : tab === "nonit" ? j.category === "Non-IT" : true);
   const title = menu.find(m => m[0] === tab)?.[1] ?? "Dashboard";
@@ -29,7 +30,10 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
         <Link key={l} href={`/admin?tab=${k}`} className={`${panel} border-t-4 border-blue`}><p className="text-4xl font-extrabold text-navy">{n}</p><p className="text-sm text-muted">{l}</p></Link>))}</div>}
       {["jobs","it","nonit"].includes(tab) && (list.length === 0 ? empty("No jobs yet. Use Add New Job.") : <div className="grid gap-3">{list.map(j => (
         <div key={j.id} className={`${panel} flex flex-wrap items-center gap-3`}>
-          <div className="mr-auto"><b>{j.title}</b><p className="text-sm text-muted">{j.category} | {j.location} | {j.type}</p></div>
+          <div className="mr-auto"><b>{j.title}</b><p className="text-sm text-muted">{j.category} | {j.location} | {j.type}</p>
+            {j.status !== "Published" ? <p className="text-sm font-semibold text-brand">Not on website: status is {j.status}. Edit and set Published.</p>
+              : j.deadline && j.deadline < today ? <p className="text-sm font-semibold text-brand">Not on website: deadline {j.deadline} has passed. Edit the date.</p>
+              : <p className="text-sm font-semibold text-blue">Live on Careers page</p>}</div>
           {!!j.hot && <span className="rounded-full bg-brand px-3 py-1 text-xs text-white">Hot</span>}
           <span className="rounded-full bg-pale px-3 py-1 text-xs font-semibold">{j.status}</span>
           <Link href={`/admin?tab=add&edit=${j.id}`} className="font-semibold text-blue">Edit</Link>
@@ -42,6 +46,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
           : <input name={n} type={n==="deadline" ? "date" : "text"} required={n==="title" || n==="location"} defaultValue={job?.[n]} className={box} />}</label>; })}
         {select("category","Job Category",["IT","Non-IT"])}{select("type","Employment Type",types)}{select("status","Job Status",["Published","Unpublished","Hidden"])}
         <label className="self-end"><input type="checkbox" name="hot" defaultChecked={!!job?.hot} /> Hot Job</label>
+        <p className="text-sm text-muted sm:col-span-2">A job appears on the Careers page when its status is Published and the deadline is empty, today or later.</p>
         <button className="btn bg-navy text-white sm:col-span-2">{job ? "Update Job" : "Save Job"}</button>
       </form>}
       {tab === "applications" && (apps.length === 0 ? empty("No applications yet.") : <div className="grid gap-3">{apps.map(a => (
@@ -50,7 +55,9 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
           <details className="mt-3"><summary className="cursor-pointer font-semibold text-brand">Delete application and CV</summary>
             <form action={deleteApplication} className="mt-2"><input type="hidden" name="id" value={a.id} /><p className="mb-2 text-sm">This cannot be undone.</p><button className="btn bg-brand text-white">Yes, delete</button></form></details></div>))}</div>)}
       {tab === "enquiries" && (enq.length === 0 ? empty("No enquiries yet.") : <div className="grid gap-3">{enq.map(e => (
-        <div key={e.id} className={panel}><b>{e.type}: {e.service}</b><p className="text-sm">{e.name} | {e.company} | {e.email} | {e.phone} | {e.country}</p><p className="my-2">{e.message}</p><p className="text-xs text-muted">{e.created} UTC</p></div>))}</div>)}
+        <div key={e.id} className={panel}><b>{e.type}: {e.service}</b><p className="text-sm">{e.name} | {e.company} | {e.email} | {e.phone} | {e.country}</p><p className="my-2">{e.message}</p><p className="text-xs text-muted">{e.created} UTC</p>
+          <details className="mt-3"><summary className="cursor-pointer font-semibold text-brand">Delete enquiry</summary>
+            <form action={deleteEnquiry} className="mt-2"><input type="hidden" name="id" value={e.id} /><p className="mb-2 text-sm">This cannot be undone.</p><button className="btn bg-brand text-white">Yes, delete</button></form></details></div>))}</div>)}
     </div>
   </main>);
 }

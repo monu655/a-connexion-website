@@ -19,7 +19,13 @@ async function apply(d: FormData) {
   await query("INSERT INTO applications(job,name,email,phone,message) VALUES(?,?,?,?,?)", job.title, ...v);
   const [row] = await query("SELECT max(id) AS id FROM applications WHERE job=? AND email=?", job.title, v[1]);
   await query("INSERT OR REPLACE INTO cvs(application,name,data) VALUES(?,?,?)", row.id, file.filename, file.content);
-  await notify(`New job application: ${job.title}`, v[1], `Job: ${job.title}\nName: ${v[0]}\nEmail: ${v[1]}\nPhone: ${v[2]}\n${v[3]}`, [file]);
+  await notify(`New job application: ${job.title} - ${v[0]}`, v[1], [
+    "A new job application has been received on the website.", "",
+    `Job title: ${job.title} (${job.category})`, `Job location: ${job.location}`, "",
+    "CANDIDATE DETAILS", `Name: ${v[0]}`, `Email: ${v[1]}`, `Phone: ${v[2] || "Not given"}`, "",
+    "Message:", v[3] || "Not given", "",
+    `CV attached: ${file.filename}`, "Reply to this email to contact the candidate.",
+  ].join("\n"), [file]);
   redirect("/careers?sent=1");
 }
 const box = "rounded-lg border border-slate-300 bg-white p-2";

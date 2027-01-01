@@ -44,3 +44,8 @@ export async function deleteApplication(d: FormData) {
   await query("DELETE FROM applications WHERE id=?", id);
   redirect("/admin?tab=applications");
 }
+export async function deleteEnquiry(d: FormData) {
+  await guard();
+  await query("DELETE FROM enquiries WHERE id=?", Number(d.get("id")));
+  redirect("/admin?tab=enquiries");
+}
