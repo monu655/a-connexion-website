@@ -42,11 +42,22 @@ export default function About() {
           <div className="relative mt-3 flex justify-between text-xs text-white/70"><span>Recruitment agency</span><span className="text-right">Workforce &amp; business solutions</span></div>
         </div></div>
       <div data-reveal className="grid gap-5 text-lg leading-relaxed">
-        <p><b className="text-navy">Founded in 2005</b> by Akshay Arun Naik, Co-Founder, A-CONNEXION set out to deliver professional <b className="text-blue">Recruitment &amp; Business Outsourcing</b> solutions.</p>
+        <p><b className="text-navy">Founded in 2005</b> by Akshay Arun Naik, A-CONNEXION set out to deliver professional <b className="text-blue">Recruitment &amp; Business Outsourcing</b> solutions.</p>
         <p>Starting as a small recruitment agency, we gradually expanded our operations, partnering with leading Indian organisations and serving recruitment requirements across the country.</p>
         <p>Our journey further extended into <b className="text-blue">International Markets</b>, working with clients across the USA, UK, Canada and Australia, successfully managing business operations with a workforce of over <b className="text-navy">350+ Professionals</b> across customer service, sales, back-office operations, HR, IT infrastructure and software development.</p>
         <p>Our expertise also includes international outsourcing, staffing, payroll management and employee background verification services.</p>
         <p className="border-l-4 border-brand pl-5">Today we continue to deliver recruitment and business support solutions with a strong focus on <b className="text-navy">Quality, Commitment &amp; Reliability</b>, and client satisfaction.</p>
+      </div>
+    </section>
+
+    <section className="wrap pb-20" aria-labelledby="founder">
+      <div data-reveal className="relative overflow-hidden border-t-4 border-brand bg-navy p-8 text-white shadow-2xl md:p-14">
+        <span aria-hidden="true" className="absolute -right-4 -top-10 text-[10rem] font-extrabold leading-none text-white/5">2005</span>
+        <p className="relative text-xs font-bold uppercase tracking-[0.35em] text-[#8CC0EE]">Our Founder</p>
+        <h2 id="founder" className="relative mt-3 text-4xl !text-white md:text-6xl">Akshay Arun Naik</h2>
+        <span className="mt-4 block h-1 w-20 bg-brand" />
+        <p className="relative mt-6 max-w-3xl text-lg leading-relaxed md:text-xl">Founded <b className="text-[#8CC0EE]">A-CONNEXION in 2005</b> with a vision to deliver professional <b className="text-[#8CC0EE]">recruitment and business outsourcing solutions</b>.</p>
+        <ul className="relative mt-8 flex flex-wrap gap-3 text-sm font-bold">{["Founder","Since 2005","Recruitment","Business Outsourcing"].map(x => <li key={x} className="rounded-full border border-white/30 bg-white/10 px-4 py-2">{x}</li>)}</ul>
       </div>
     </section>
 
