@@ -6,6 +6,7 @@ import { site } from "../../site";
 import { card } from "../../ui";
 import Icon from "../../svg-icon";
 import Enquiry from "../../enquiry";
+import { depth } from "../../depth";
 import Offshore from "../../offshore";
 const icons = { recruitment: "people", "offshore-staffing": "people", bpo: "head", "it-outsourcing": "code" } as const;
 const H = ({ children }: { children: React.ReactNode }) => <h2 className="mb-4 mt-10 text-2xl">{children}<span className="mt-2 block h-1 w-16 bg-brand" /></h2>;
@@ -14,6 +15,7 @@ export default async function Service({ params, searchParams }: { params: Promis
   const { type } = await searchParams;
   const s = services.find(x => x.slug === slug), c = content[slug];
   if (!s || !c) notFound();
+  const d = depth[slug];
   const t = type === "Callback request" ? type : type === "Team contact" ? type : "Requirement";
   const buttons = (<div className="mt-5 flex flex-wrap gap-3">{[["Discuss Your Requirements","Requirement","bg-brand text-white"],["Request a Callback","Callback request","bg-blue text-white"],["Contact Our Team","Team contact","border border-navy bg-white text-navy"]].map(([l,v,k]) =>
     <Link key={v} href={`?type=${encodeURIComponent(v)}#enquiry`} className={`btn ${k}`}>{l}</Link>)}</div>);
@@ -24,6 +26,8 @@ export default async function Service({ params, searchParams }: { params: Promis
       <img src={`/img/${slug}.svg`} alt="" className="w-full max-w-lg justify-self-center rounded-2xl shadow-lg" /></div></section>
     <div className="wrap pb-10">
       {slug === "offshore-staffing" && <Offshore />}
+      <H>Challenges We Help With</H><ul className="grid gap-3 md:grid-cols-3">{d.challenges.map(x => <li key={x} className="rounded-xl border-l-4 border-brand bg-white p-5 font-semibold shadow">{x}</li>)}</ul>
+      <H>Capabilities</H><div className="grid gap-4 md:grid-cols-2">{d.areas.map(([a,b]) => <div key={a} className={card}><h3 className="text-lg">{a}</h3><p className="mt-1">{b}</p></div>)}</div>
       <H>What We Offer</H><p>Choose <b>one service</b> or combine several. The final <b>scope</b> is confirmed with you before work starts.</p>
       <ul className="mt-4 grid list-disc gap-2 pl-5 sm:grid-cols-2">{s.items.map(x => <li key={x}><b>{x}</b></li>)}</ul>
       {c.note && <><H>Understand the Models</H><dl className="grid gap-3 md:grid-cols-2">{c.note.map(([a,b]) => <div key={a} className={card}><dt className="font-bold text-navy">{a}</dt><dd>{b}</dd></div>)}</dl>
@@ -31,6 +35,9 @@ export default async function Service({ params, searchParams }: { params: Promis
       <H>How Our Service Works</H><ol className="grid gap-3 md:grid-cols-5">{c.steps.map((x,n) => <li key={x} className={card}><b className="text-2xl text-brand">{n+1}</b><p className="font-semibold">{x}</p></li>)}</ol>
       {slug !== "offshore-staffing" && <><H>Business Benefits</H>{list(c.benefits)}</>}
       <H>Who Can Benefit?</H>{list(c.who)}
+      <H>Example Requirements</H><div className="grid gap-4 md:grid-cols-3">{d.uses.map(([a,b]) => <div key={a} className="rounded-xl bg-navy p-5 text-white"><h3 className="text-lg !text-white">{a}</h3><p className="mt-1 text-white/85">{b}</p></div>)}</div>
+      <H>What to Share With Us</H><ul className="grid gap-2 sm:grid-cols-2">{d.share.map(x => <li key={x} className="rounded-lg bg-pale px-4 py-3 font-semibold">✔ {x}</li>)}</ul>
+      <H>Related Services</H><div className="flex flex-wrap gap-3">{services.filter(x => x.slug !== slug).map(x => <Link key={x.slug} href={`/services/${x.slug}`} className="btn border border-navy bg-white text-navy">{x.title} →</Link>)}</div>
       <H>Frequently Asked Questions</H>{c.faq.map(([q,a]) => <details key={q} className={`${card} mb-2`}><summary className="cursor-pointer font-bold">{q}</summary><p className="mt-2">{a}</p></details>)}
       <section id="enquiry" className="mt-12 scroll-mt-24 overflow-hidden rounded-2xl border-t-4 border-brand bg-white shadow-2xl lg:grid lg:grid-cols-[1fr_1.5fr]">
         <div className="bg-navy p-6 text-white sm:p-8">

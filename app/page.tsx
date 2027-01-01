@@ -1,3 +1,4 @@
+import Enquiry from "./enquiry";
 import HeroMap from "./hero-map";
 import Link from "next/link";
 import { site } from "./site";
@@ -23,8 +24,9 @@ export default async function Home() {
           <HeroMap />
           <div className="wrap relative py-8 text-center lg:py-24 lg:text-left">
             <p className="inline-block rounded-full border border-white/30 bg-white/10 px-4 py-1 text-xs font-semibold uppercase tracking-widest">Since 2005</p>
-            <h1 className="my-5 text-[2rem] leading-tight !text-white sm:text-5xl">Building Better Teams.<br /><span className="text-[#8CC0EE]">Powering Better Businesses.</span></h1>
-            <p className="mx-auto max-w-xl text-white/85 lg:mx-0">Connecting Businesses With Global Talent, Workforce Solutions, Customer Operations And Technology Expertise.</p>
+            <h1 className="my-5 text-[2rem] leading-tight !text-white sm:text-5xl">Recruitment, Offshore Staffing,<br /><span className="text-[#8CC0EE]">BPO &amp; IT Solutions From India.</span></h1>
+            <p className="mb-3 text-lg font-bold text-white">Building Better Teams. Powering Better Businesses.</p>
+            <p className="mx-auto max-w-xl text-white/85 lg:mx-0">{site.heroText}</p>
             <div className="mt-7 grid gap-3 sm:flex sm:justify-center lg:justify-start">
               <Link href="/proposal" className="btn bg-brand text-center">Discuss Your Requirements →</Link>
               <Link href="/services" className="btn border border-white/60 text-center">Explore Our Services</Link>
@@ -33,7 +35,7 @@ export default async function Home() {
         </section>
         <section aria-label="Company highlights" className="wrap relative -mt-5">
           <dl className="grid grid-cols-3 divide-x divide-pale rounded-xl bg-white py-5 text-center shadow-xl">
-            {[["2005","Established"],["350+","Workforce"],["4","International markets"]].map(([n,l]) => <div key={l} className="flex flex-col-reverse px-2"><dt className="text-[11px] font-semibold uppercase text-muted sm:text-xs">{l}</dt><dd className="text-2xl font-extrabold text-blue sm:text-4xl">{n}</dd></div>)}
+            {[["2005","Established"],["350+","Workforce"],["4","Service areas"]].map(([n,l]) => <div key={l} className="flex flex-col-reverse px-2"><dt className="text-[11px] font-semibold uppercase text-muted sm:text-xs">{l}</dt><dd className="text-2xl font-extrabold text-blue sm:text-4xl">{n}</dd></div>)}
           </dl>
         </section>
 
@@ -66,6 +68,20 @@ export default async function Home() {
                 {!!j.hot && <span className="rounded-full bg-brand px-3 py-1 text-xs text-white">Hot Job</span>}
               </div>))}
             <Link href="/careers" className="mt-3 inline-block text-sm font-semibold text-blue underline">View All Jobs →</Link>
+          </div>
+        </section>
+        <section className="bg-pale py-14" aria-labelledby="process">
+          <div className="wrap"><h2 id="process" className="text-3xl">How We Work<span className="mt-2 block h-1 w-16 bg-brand" /></h2>
+            <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">{[["Understand","We learn your business requirement."],["Propose","We discuss suitable solutions."],["Plan","We plan resources and delivery."],["Execute","We coordinate the work."],["Support","We keep communication and support going."]].map(([t,d],i) => (
+              <li key={t} className="rounded-xl border-t-4 border-blue bg-white p-5 shadow-md"><b className="text-3xl text-brand">0{i+1}</b><h3 className="my-2 text-lg">{t}</h3><p className="text-sm">{d}</p></li>))}</ol></div>
+        </section>
+        <section className="bg-navy py-14 text-white" aria-labelledby="talk">
+          <div className="wrap grid gap-8 lg:grid-cols-2">
+            <div><h2 id="talk" className="text-3xl !text-white sm:text-4xl">Let’s Discuss Your Business Requirement</h2><span className="mt-3 block h-1 w-16 bg-brand" />
+              <p className="mt-5 text-white/85">Tell us the service you need, your country and the size of your team or project. We will get back to you.</p>
+              <a href={`mailto:${site.email}`} className="mt-5 block font-bold underline">{site.email}</a>
+              <a href={`tel:${site.phone.replace(/ /g, "")}`} className="mt-2 block font-bold">{site.phone}</a></div>
+            <div className="rounded-2xl bg-white p-5 text-ink sm:p-7"><Enquiry type="Business enquiry" service="General Enquiry" /></div>
           </div>
         </section>
       </main>

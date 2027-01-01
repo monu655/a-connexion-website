@@ -13,7 +13,6 @@ const india = at(78, 21);
 const places = [["USA",-98,39],["UK",-2,54],["Canada",-105,57],["Australia",134,-25],["UAE",54,24],["Europe",12,49],["Singapore",104,1],["Philippines",122,13]] as const;
 const label = "text-xs font-bold uppercase tracking-[0.25em] text-brand";
 const big = "text-3xl md:text-5xl leading-tight";
-export const revalidate = 3600;
 export default function About() {
   const years = new Date().getFullYear() - 2005;
   return (<main className="overflow-hidden bg-white">
@@ -89,6 +88,11 @@ export default function About() {
     <section className="bg-navy py-20 text-white"><div className="wrap"><h2 className={`${big} !text-white`}>Our Commitment</h2>
       <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">{pillars.map(([t,d,i]) => (
         <div key={t} data-reveal className="border-t-2 border-brand pt-6"><Icon n={i} className="h-10 w-10" /><h3 className="my-3 text-xl uppercase !text-white">{t}</h3><p className="opacity-80">{d}</p></div>))}</div></div></section>
+
+    <section className="wrap py-20" aria-labelledby="working"><h2 id="working" className={big}>Working With Us</h2>
+      <div className="mt-10 grid gap-5 md:grid-cols-3">{[["Clear scope","We discuss your requirement and agree what is included before work starts."],["Written terms","Roles, responsibilities, timelines and charges are set out in an agreement."],["Data handling","Enquiry and candidate data is used only for the purpose it was shared. Specific security requirements can be set in your contract."]].map(([t,d]) => (
+        <div key={t} className="border-t-4 border-blue bg-pale p-6"><h3 className="text-xl">{t}</h3><p className="mt-2">{d}</p></div>))}</div>
+      <div className="mt-6 flex flex-wrap gap-5 font-semibold text-blue underline"><Link href="/privacy">Privacy Policy</Link><Link href="/candidate-data">Candidate Data Policy</Link><Link href="/terms">Terms</Link></div></section>
 
     <section className="bg-pale py-24 text-center"><div className="wrap" data-reveal><h2 className={big}>Let’s Build Something Great Together.</h2>
       <p className="mx-auto mt-4 max-w-2xl text-lg">Looking for recruitment, offshore staffing, BPO or IT outsourcing support? Let’s discuss your business requirements.</p>

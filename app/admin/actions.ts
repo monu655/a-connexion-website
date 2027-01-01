@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { query } from "../db";
 import { isAdmin, makeToken } from "../auth";
 import { fields } from "./fields";
+import { settingFields } from "../settings";
 import { notify } from "../mail";
 async function guard() { if (!isAdmin((await cookies()).get("admin")?.value)) throw new Error("Unauthorized"); }
 let fails = 0, until = 0;
@@ -48,4 +49,17 @@ export async function deleteEnquiry(d: FormData) {
   await guard();
   await query("DELETE FROM enquiries WHERE id=?", Number(d.get("id")));
   redirect("/admin?tab=enquiries");
+}
+export async function addPhoto(d: FormData) {
+  await guard();
+  const f = d.get("photo");
+  if (f instanceof File && f.size && f.size <= 3 * 1024 * 1024 && ["image/jpeg","image/png","image/webp"].includes(f.type))
+    await query("INSERT INTO photos(title,type,data) VALUES(?,?,?)", String(d.get("title")).trim().slice(0, 100), f.type, Buffer.from(await f.arrayBuffer()).toString("base64"));
+  redirect("/admin?tab=photos");
+}
+export async function deletePhoto(d: FormData) { await guard(); await query("DELETE FROM photos WHERE id=?", Number(d.get("id"))); redirect("/admin?tab=photos"); }
+export async function saveSettings(d: FormData) {
+  await guard();
+  for (const [k] of settingFields) await query("INSERT OR REPLACE INTO settings(key,value) VALUES(?,?)", k, String(d.get(k) ?? "").trim().slice(0, 300));
+  redirect("/admin?tab=settings");
 }

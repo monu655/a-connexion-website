@@ -2,11 +2,12 @@ import Link from "next/link";
 import { query, Job } from "../db";
 import { saveJob, deleteJob, setStatus, logout, testEmail, deleteApplication, deleteEnquiry } from "./actions";
 import { fields, types } from "./fields";
+import Extra from "./extra";
 export const dynamic = "force-dynamic";
 const box = "mt-1 w-full rounded-lg border border-slate-300 bg-white p-2";
 const panel = "rounded-xl bg-white p-5 shadow-sm";
 const rows = (t: string) => query(`SELECT * FROM ${t} ORDER BY id DESC`);
-const menu = [["dashboard","Dashboard"],["jobs","All Jobs"],["add","Add New Job"],["it","IT Jobs"],["nonit","Non-IT Jobs"],["applications","Applications"],["enquiries","Enquiries"]];
+const menu = [["dashboard","Dashboard"],["jobs","All Jobs"],["add","Add New Job"],["it","IT Jobs"],["nonit","Non-IT Jobs"],["applications","Applications"],["enquiries","Enquiries"],["photos","Gallery Photos"],["settings","Website Settings"],["backup","Backup"]];
 export default async function Admin({ searchParams }: { searchParams: Promise<{ tab?: string; edit?: string; mail?: string }> }) {
   const { tab = "dashboard", edit, mail } = await searchParams;
   const [jobs, apps, enq] = await Promise.all([rows("jobs"), rows("applications"), rows("enquiries")]);
@@ -24,6 +25,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
     </aside>
     <div className="flex-1 p-5 lg:overflow-auto lg:p-8">
       <h1 className="mb-6 text-3xl">{title}</h1>
+      <Extra tab={tab} />
       {tab === "dashboard" && <div className={`${panel} mb-4`}><form action={testEmail}><button className="btn bg-navy text-white">Send Test Email</button></form>
         {mail && <p role="status" className="mt-3 break-words font-semibold">{mail === "ok" ? "Test email sent. Check the inbox and spam folder." : `Email failed: ${mail}`}</p>}</div>}
       {tab === "dashboard" && <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{[["Published jobs",jobs.filter(j => j.status==="Published").length,"jobs"],["Total applications",apps.length,"applications"],["New applications",apps.filter(a => a.status==="New").length,"applications"],["Enquiries",enq.length,"enquiries"]].map(([l,n,k]) => (

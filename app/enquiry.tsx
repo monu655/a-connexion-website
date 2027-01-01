@@ -1,4 +1,5 @@
 "use client";
+import Captcha from "./captcha";
 import { Consent } from "./policy";
 import { useActionState, useEffect, useState } from "react";
 import { sendEnquiry } from "./enquiry-action";
@@ -23,8 +24,12 @@ function Form({ type = "Enquiry", service = "", done }: Props & { done: () => vo
     {[["name","Name"],["company","Company name"],["email","Email"],["phone","Phone"],["country","Country"]].map(([n,l]) => (
       <label key={n}>{l}<input name={n} type={n==="email" ? "email" : "text"} required={n!=="company"} maxLength={120} defaultValue={v[n]} className={f} /></label>))}
     <label>Service requirement<select key={v.service ?? service} name="service" required defaultValue={v.service ?? service} className={f}><option value="">Select a service</option>{services.map(s => <option key={s.slug}>{s.title}</option>)}<option>General Enquiry</option></select></label>
+    {type !== "Callback request" && <>
+      <label>Team or project size (optional)<select name="size" className={f}><option value="">Select</option>{["1-5 people","6-20 people","21-50 people","More than 50","One-time project"].map(x => <option key={x}>{x}</option>)}</select></label>
+      <label>Preferred time to contact (optional)<input name="time" maxLength={80} placeholder="e.g. 3 pm UK time" className={f} /></label></>}
     <label className="sm:col-span-2">Message<textarea name="message" required rows={4} maxLength={2000} defaultValue={v.message} className={f} /></label>
     {res?.error && <p role="alert" className="text-brand sm:col-span-2">{res.error}</p>}
+    <Captcha round={res} />
     <Consent />
     <button disabled={busy} className="btn bg-brand text-base text-white sm:col-span-2">{busy ? "Sending..." : `Send ${type}`}</button>
   </form>);
