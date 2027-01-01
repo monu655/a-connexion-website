@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { query } from "../db";
 import { isAdmin, makeToken } from "../auth";
 import { fields } from "./fields";
+import { notify } from "../mail";
 async function guard() { if (!isAdmin((await cookies()).get("admin")?.value)) throw new Error("Unauthorized"); }
 let fails = 0, until = 0;
 export async function login(d: FormData) {
@@ -31,3 +32,15 @@ export async function saveJob(d: FormData) {
 }
 export async function deleteJob(d: FormData) { await guard(); await query("DELETE FROM jobs WHERE id=?", Number(d.get("id"))); revalidatePath("/admin"); }
 export async function setStatus(d: FormData) { await guard(); if (!["New","Shortlisted","Rejected"].includes(String(d.get("status")))) return; await query("UPDATE applications SET status=? WHERE id=?", String(d.get("status")), Number(d.get("id"))); revalidatePath("/admin"); }
+export async function testEmail() {
+  await guard();
+  const reason = await notify("Website test email", "noreply@aconnexion.org", "This is a test from the admin panel.", [{ filename: "test.txt", content: btoa("test") }]);
+  redirect("/admin?mail=" + encodeURIComponent(reason.slice(0, 300) || "ok"));
+}
+export async function deleteApplication(d: FormData) {
+  await guard();
+  const id = Number(d.get("id"));
+  await query("DELETE FROM cvs WHERE application=?", id);
+  await query("DELETE FROM applications WHERE id=?", id);
+  redirect("/admin?tab=applications");
+}
