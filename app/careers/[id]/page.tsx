@@ -16,6 +16,6 @@ export default async function Job({ params, searchParams }: P) {
     <a href={share} target="_blank" rel="noreferrer" className="btn mt-4 bg-[#25D366] text-white">Share on WhatsApp</a>
     {[["Description",j.description],["Responsibilities",j.responsibilities],["Skills",j.skills],["Qualification",j.qualification],["Openings",j.openings],["Apply by",j.deadline]].map(([l,v]) => v && <section key={l} className="mt-5"><h2 className="text-lg">{l}</h2><p className="whitespace-pre-line">{v}</p></section>)}
     <section className="mt-8 rounded-xl bg-white p-5 shadow"><h2 className="text-xl">Apply Now</h2>
-      {err && <p role="alert" className="mt-2 font-semibold text-brand">{err === "cv" ? "Please upload a PDF or Word CV under 3 MB." : "Wrong answer to the security question. Please try again."}</p>}
+      {err && <p role="alert" className="mt-2 font-semibold text-brand">{err === "cv" ? "Please upload a PDF or Word CV under 3 MB." : "Please wait a few seconds and submit again."}</p>}
       <ApplyForm id={j.id} /></section></main>);
 }

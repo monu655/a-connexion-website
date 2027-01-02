@@ -1,5 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { query, openJobs } from "../db";
 import { tooMany } from "../limit";
 import { notify } from "../mail";
@@ -17,7 +18,9 @@ export async function apply(d: FormData) {
   await query("INSERT INTO applications(job,name,email,phone,message) VALUES(?,?,?,?,?)", job.title, ...v);
   const [row] = await query("SELECT max(id) AS id FROM applications WHERE job=? AND email=?", job.title, v[1]);
   await query("INSERT OR REPLACE INTO cvs(application,name,data) VALUES(?,?,?)", row.id, file.filename, file.content);
-  await notify(`New job application: ${job.title} - ${v[0]}`, v[1], `Job: ${job.title} (${job.category}), ${job.location}\n\nName: ${v[0]}\nEmail: ${v[1]}\nPhone: ${v[2] || "Not given"}\n\nMessage:\n${v[3] || "Not given"}\n\nCV attached: ${file.filename}`, [file]);
-  await notify("We have received your application", "", `Thank you for applying for ${job.title} at A-CONNEXION Tech International.\n\nWe have received your application. Our team will contact you if your profile matches the role.\n\nA-CONNEXION Tech International`, undefined, v[1]);
+  after(async () => {
+    await notify(`New job application: ${job.title} - ${v[0]}`, v[1], `Job: ${job.title} (${job.category}), ${job.location}\n\nName: ${v[0]}\nEmail: ${v[1]}\nPhone: ${v[2] || "Not given"}\n\nMessage:\n${v[3] || "Not given"}\n\nCV attached: ${file.filename}`, [file]);
+    await notify("We have received your application", "", `Thank you for applying for ${job.title} at A-CONNEXION Tech International.\n\nWe have received your application. Our team will contact you if your profile matches the role.\n\nA-CONNEXION Tech International`, undefined, v[1]);
+  });
   redirect("/careers?sent=1");
 }

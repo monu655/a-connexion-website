@@ -1,3 +1,4 @@
+import ApplyForm from "./apply-form";
 import Icon from "../svg-icon";
 import { site } from "../site";
 import { openJobs, Job } from "../db";
@@ -14,7 +15,8 @@ export default async function Careers({ searchParams }: { searchParams: Promise<
     <p className="whitespace-pre-line text-sm">{j.description}</p>
     {[["Responsibilities",j.responsibilities],["Skills",j.skills],["Qualification",j.qualification],["Openings",j.openings]].map(([l,v]) => v && <p key={l} className="mt-2 whitespace-pre-line text-sm"><b>{l}:</b> {v}</p>)}
     {j.deadline && <p className="mt-2 text-sm font-semibold text-brand">Apply by {j.deadline}</p>}
-    <a href={`/careers/${j.id}`} className="btn mt-4 bg-navy text-white">View, Apply and Share →</a>
+    <details className="mt-4"><summary className="btn cursor-pointer list-none bg-navy text-white">Apply Now →</summary><ApplyForm id={j.id} /></details>
+    <a href={`/careers/${j.id}`} className="mt-3 inline-block text-sm font-semibold text-blue underline">View details and share</a>
   </article>);
   const sections = [["IT","IT Jobs","Software, web and technical support roles.","code","bg-gradient-to-r from-navy to-blue"],["Non-IT","Non-IT Jobs","HR, recruitment, BPO, sales and operations roles.","people","bg-navy border-b-4 border-brand"]] as const;
   return (<main>

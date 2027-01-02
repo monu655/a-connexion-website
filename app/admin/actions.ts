@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { query } from "../db";
 import { isAdmin, makeToken } from "../auth";
 import { fields } from "./fields";
-import { settingFields } from "../settings";
+import { settingFields, clearSettings } from "../settings";
 import { notify } from "../mail";
 async function guard() { if (!isAdmin((await cookies()).get("admin")?.value)) throw new Error("Unauthorized"); }
 let fails = 0, until = 0;
@@ -61,5 +61,6 @@ export async function deletePhoto(d: FormData) { await guard(); await query("DEL
 export async function saveSettings(d: FormData) {
   await guard();
   for (const [k] of settingFields) await query("INSERT OR REPLACE INTO settings(key,value) VALUES(?,?)", k, String(d.get(k) ?? "").trim().slice(0, 300));
+  clearSettings();
   redirect("/admin?tab=settings");
 }
