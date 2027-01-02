@@ -15,7 +15,7 @@ export default function Header() {
   return (<>
     <div className="hidden bg-navy text-xs text-white md:block">
       <div className="wrap flex justify-between gap-4 py-2">
-        <div className="flex gap-6"><a className="contact-hl" href={`mailto:${site.email}`}>{site.email}</a>{site.phone && <a className="contact-hl" href={`tel:${site.phone}`}>{site.phone}</a>}<span>{site.city}</span></div>
+        <div className="flex gap-6"><a className="contact-hl" href={`mailto:${site.email}`}>{site.email}</a>{site.phone && <a className="contact-hl" href={`tel:${site.phone}`}>{site.phone}</a>}<span className="contact-hl">{site.city}</span></div>
         <div className="flex gap-6"><Link href="/careers">Careers</Link><Link href="/gallery">Gallery</Link><Link href="/contact">Contact Us</Link></div>
       </div>
     </div>

@@ -18,7 +18,7 @@ export default function Footer() {
         <p className="mt-3">Recruitment, offshore staffing, BPO and IT solutions since 2005.</p></div>
       {cols.map(([t, ls]) => <div key={t}><H>{t}</H><ul className="grid gap-3">{ls.map(([n,h]) => <li key={h}><Link href={h} className="group flex gap-2 transition hover:text-[#FFC857]"><span aria-hidden="true" className="font-bold text-brand transition group-hover:translate-x-1">›</span>{n}</Link></li>)}</ul></div>)}
       <div><H>Get In Touch</H>
-        <p className="rounded-xl border border-white/10 bg-white/5 p-4 leading-relaxed">📍 Arenja Arcade Complex, Office No-112, Sec-17, Next to Kshir Sagar Hotel, Above Domino’s Pizza, Vashi, Navi Mumbai - 400704, India.</p>
+        <p className="rounded-xl border border-white/10 bg-white/5 p-4 font-semibold leading-relaxed text-[#FFC857]">📍 Arenja Arcade Complex, Office No-112, Sec-17, Next to Kshir Sagar Hotel, Above Domino’s Pizza, Vashi, Navi Mumbai - 400704, India.</p>
         <p className="mt-3 rounded-xl border border-white/10 bg-white/5 p-3">✉️ <a href={`mailto:${site.email}`} className="contact-hl break-all">{site.email}</a></p>
         {site.phone && <p className="mt-2 rounded-xl border border-white/10 bg-white/5 p-3">📞 <a href={`tel:${site.phone.replace(/ /g, "")}`} className="contact-hl">{site.phone}</a></p>}
         <Link href="/proposal" className="btn mt-5 bg-brand text-white">Request a Proposal →</Link></div>
