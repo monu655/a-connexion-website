@@ -75,13 +75,13 @@ export default async function Home() {
             <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">{[["Understand","We learn your business requirement."],["Propose","We discuss suitable solutions."],["Plan","We plan resources and delivery."],["Execute","We coordinate the work."],["Support","We keep communication and support going."]].map(([t,d],i) => (
               <li key={t} className="rounded-xl border-t-4 border-blue bg-white p-5 shadow-md"><b className="text-3xl text-brand">0{i+1}</b><h3 className="my-2 text-lg">{t}</h3><p className="text-sm">{d}</p></li>))}</ol></div>
         </section>
-        <section className="bg-navy py-14 text-white" aria-labelledby="talk">
-          <div className="wrap grid gap-8 lg:grid-cols-2">
+        <section className="bg-navy py-8 text-white" aria-labelledby="talk">
+          <div className="wrap grid items-center gap-8 lg:grid-cols-2">
             <div><h2 id="talk" className="text-3xl !text-white sm:text-4xl">Let’s Discuss Your Business Requirement</h2><span className="mt-3 block h-1 w-16 bg-brand" />
               <p className="mt-5 text-white/85">Tell us the service you need, your country and the size of your team or project. We will get back to you.</p>
               <a href={`mailto:${site.email}`} className="mt-5 block font-bold underline">{site.email}</a>
               <a href={`tel:${site.phone.replace(/ /g, "")}`} className="mt-2 block font-bold">{site.phone}</a></div>
-            <div className="rounded-2xl bg-white p-5 text-ink sm:p-7"><Enquiry type="Business enquiry" service="General Enquiry" /></div>
+            <div className="w-full max-w-xl justify-self-end rounded-2xl bg-white p-4 text-ink shadow-2xl sm:p-5"><Enquiry type="Business enquiry" service="General Enquiry" /></div>
           </div>
         </section>
       </main>
