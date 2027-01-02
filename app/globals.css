@@ -15,3 +15,7 @@ h1,h2,h3 { font-family:Manrope,sans-serif; font-weight:800; color:var(--color-na
 .orbit { transform-origin:100px 100px; }
 @media (prefers-reduced-motion: no-preference) { .orbit { animation:spin 18s linear infinite; } }
 @keyframes spin { to { transform:rotate(360deg); } }
+.field { display:block; width:100%; margin-top:.3rem; min-height:2.75rem; border:1px solid #cbd5e1; border-radius:.6rem; background:#fff; padding:.5rem .75rem; font-size:16px; font-weight:400; color:var(--color-ink); transition:border-color .15s, box-shadow .15s; }
+.field:focus { outline:none; border-color:var(--color-blue); box-shadow:0 0 0 3px rgba(36,91,145,.2); }
+textarea.field { min-height:5rem; resize:vertical; }
+@media (min-width:1024px) { .field { min-height:2.4rem; font-size:14px; } textarea.field { min-height:4.25rem; } }
