@@ -44,8 +44,8 @@ export default async function Service({ params, searchParams }: { params: Promis
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-white/70">Contact and Enquiry</p>
           <h2 className="mt-3 text-3xl !text-white">Let’s Discuss Your Requirement</h2><span className="mt-3 block h-1 w-16 bg-brand" />
           <p className="mt-4 text-white/85">You are enquiring about <b className="text-[#8CC0EE]">{s.title}</b>.</p>
-          <a href={`mailto:${site.email}`} className="mt-6 block rounded-xl border border-white/20 bg-white/10 p-4"><span className="block text-xs font-bold uppercase text-white/70">Email us</span><b className="break-all">{site.email}</b></a>
-          {site.phone && <a href={`tel:${site.phone}`} className="mt-3 block rounded-xl border border-white/20 bg-white/10 p-4"><span className="block text-xs font-bold uppercase text-white/70">Call us</span><b>{site.phone}</b></a>}
+          <a href={`mailto:${site.email}`} className="mt-6 block rounded-xl border border-white/20 bg-white/10 p-4"><span className="block text-xs font-bold uppercase text-white/70">Email us</span><b className="contact-hl break-all">{site.email}</b></a>
+          {site.phone && <a href={`tel:${site.phone}`} className="mt-3 block rounded-xl border border-white/20 bg-white/10 p-4"><span className="block text-xs font-bold uppercase text-white/70">Call us</span><b className="contact-hl">{site.phone}</b></a>}
           <div className="mt-3 rounded-xl border border-white/20 bg-white/10 p-4"><span className="block text-xs font-bold uppercase text-white/70">Office</span>Vashi, Navi Mumbai - 400704, India</div>
         </div>
         <div className="p-5 sm:p-8"><h3 className="mb-4 text-xl">Send your details</h3><Enquiry key={t+slug} type={t} service={s.title} /></div>

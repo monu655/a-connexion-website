@@ -16,8 +16,8 @@ export default function Footer() {
       {cols.map(([t, ls]) => <div key={t}><H>{t}</H><ul className="grid gap-3">{ls.map(([n,h]) => <li key={h}><Link href={h} className="inline-block transition hover:translate-x-1 hover:text-white">{n}</Link></li>)}</ul></div>)}
       <div><H>Get In Touch</H>
         <p>Arenja Arcade Complex, Office No-112, Sec-17, Next to Kshir Sagar Hotel, Above Domino’s Pizza, Vashi, Navi Mumbai - 400704, India.</p>
-        <p className="mt-3"><a href={`mailto:${site.email}`} className="font-semibold text-white underline">{site.email}</a></p>
-        {site.phone && <p className="mt-2"><a href={`tel:${site.phone}`}>{site.phone}</a></p>}
+        <p className="mt-3"><a href={`mailto:${site.email}`} className="contact-hl font-semibold text-white underline">{site.email}</a></p>
+        {site.phone && <p className="mt-2"><a className="contact-hl" href={`tel:${site.phone}`}>{site.phone}</a></p>}
         <Link href="/proposal" className="btn mt-5 bg-brand text-white">Request a Proposal →</Link></div>
     </div>
     <div className="border-t border-white/15"><div className="wrap flex flex-wrap justify-between gap-3 pb-24 pt-4 text-xs sm:pb-4 sm:pr-24">

@@ -19,3 +19,5 @@ h1,h2,h3 { font-family:Manrope,sans-serif; font-weight:800; color:var(--color-na
 .field:focus { outline:none; border-color:var(--color-blue); box-shadow:0 0 0 3px rgba(36,91,145,.2); }
 textarea.field { min-height:5rem; resize:vertical; }
 @media (min-width:1024px) { .field { min-height:2.4rem; font-size:14px; } textarea.field { min-height:4.25rem; } }
+.contact-hl { color:#FFC857 !important; font-weight:700; }
+.contact-hl:hover { text-decoration:underline; }
