@@ -78,9 +78,16 @@ export default async function Home() {
         <section className="bg-navy py-8 text-white" aria-labelledby="talk">
           <div className="wrap grid items-center gap-8 lg:grid-cols-2">
             <div><h2 id="talk" className="text-3xl !text-white sm:text-4xl">Let’s Discuss Your Business Requirement</h2><span className="mt-3 block h-1 w-16 bg-brand" />
-              <p className="mt-5 text-white/85">Tell us the service you need, your country and the size of your team or project. We will get back to you.</p>
-              <a href={`mailto:${site.email}`} className="mt-5 block font-bold underline">{site.email}</a>
-              <a href={`tel:${site.phone.replace(/ /g, "")}`} className="mt-2 block font-bold">{site.phone}</a></div>
+              <p className="mt-4 text-white/85">Tell us the service you need, your country and the size of your team or project. We will get back to you.</p>
+              <h3 className="mt-6 text-sm uppercase tracking-widest !text-[#8CC0EE]">What happens next</h3>
+              <ol className="mt-3 grid gap-3">{[["We review your requirement","Service, location and team or project size."],["We get in touch","To understand the details and answer questions."],["We discuss a suitable solution","Scope and terms are agreed before work starts."]].map(([t,d],i) => (
+                <li key={t} className="flex gap-3 rounded-xl border border-white/15 bg-white/5 p-3"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand text-sm font-bold">{i+1}</span><span><b className="block">{t}</b><span className="text-sm text-white/75">{d}</span></span></li>))}</ol>
+              <ul className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">{["Recruitment","Offshore Staffing","BPO Services","IT Outsourcing"].map(x => <li key={x} className="rounded-full border border-white/30 px-3 py-1">{x}</li>)}</ul>
+              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                <a href={`mailto:${site.email}`} className="rounded-xl bg-white/10 p-3"><span className="block text-xs uppercase text-white/70">Email</span><b className="break-all text-sm">{site.email}</b></a>
+                <a href={`tel:${site.phone.replace(/ /g, "")}`} className="rounded-xl bg-white/10 p-3"><span className="block text-xs uppercase text-white/70">Phone</span><b className="text-sm">{site.phone}</b></a>
+              </div>
+            </div>
             <div className="w-full max-w-xl justify-self-end rounded-2xl bg-white p-4 text-ink shadow-2xl sm:p-5"><Enquiry type="Business enquiry" service="General Enquiry" /></div>
           </div>
         </section>
